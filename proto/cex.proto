@@ -1,0 +1,45 @@
+syntax = "proto3";
+package cex;
+
+service CexService {
+  rpc ListCexAccounts(ListCexAccountsRequest) returns (ListCexAccountsResponse);
+  rpc AddCexAccount(AddCexAccountRequest) returns (AddCexAccountResponse);
+  rpc RemoveCexAccount(RemoveCexAccountRequest) returns (RemoveCexAccountResponse);
+  rpc GetCexBalances(GetCexBalancesRequest) returns (GetCexBalancesResponse);
+}
+
+message CexAccount {
+  string id = 1;
+  string exchange = 2;
+  string label = 3;
+  int64 created_at = 4;
+}
+
+message CexBalance {
+  string asset = 1;
+  string free = 2;
+  string locked = 3;
+  double usd_value = 4;
+}
+
+message ListCexAccountsRequest {}
+message ListCexAccountsResponse { repeated CexAccount accounts = 1; }
+
+message AddCexAccountRequest {
+  string exchange = 1;
+  string label = 2;
+  string api_key = 3;
+  string api_secret = 4;
+  string passphrase = 5; // OKX requires this
+}
+message AddCexAccountResponse { CexAccount account = 1; }
+
+message RemoveCexAccountRequest { string id = 1; }
+message RemoveCexAccountResponse {}
+
+message GetCexBalancesRequest { string account_id = 1; }
+message GetCexBalancesResponse {
+  string account_id = 1;
+  repeated CexBalance balances = 2;
+  string total_usd_value = 3;
+}

@@ -1,0 +1,57 @@
+syntax = "proto3";
+package wallet;
+
+service WalletService {
+  rpc ListWallets(ListWalletsRequest) returns (ListWalletsResponse);
+  rpc AddWallet(AddWalletRequest) returns (AddWalletResponse);
+  rpc RemoveWallet(RemoveWalletRequest) returns (RemoveWalletResponse);
+  rpc SetMasterWallet(SetMasterWalletRequest) returns (SetMasterWalletResponse);
+  rpc AddAddress(AddAddressRequest) returns (AddAddressResponse);
+}
+
+message Wallet {
+  string id = 1;
+  string name = 2;
+  SignerType signer_type = 3;
+  string hsm_key_id = 4;
+  bool is_master = 5;
+  int64 created_at = 6;
+  repeated WalletAddress addresses = 7;
+}
+
+message WalletAddress {
+  string wallet_id = 1;
+  string chain_id = 2;
+  string address = 3;
+  string derivation_path = 4;
+}
+
+enum SignerType {
+  SIGNER_TYPE_UNSPECIFIED = 0;
+  SIGNER_TYPE_HSM = 1;
+  SIGNER_TYPE_SOFTWARE = 2;
+}
+
+message ListWalletsRequest {}
+message ListWalletsResponse { repeated Wallet wallets = 1; }
+
+message AddWalletRequest {
+  string name = 1;
+  SignerType signer_type = 2;
+  string hsm_key_id = 3;
+}
+message AddWalletResponse { Wallet wallet = 1; }
+
+message RemoveWalletRequest { string id = 1; }
+message RemoveWalletResponse {}
+
+message SetMasterWalletRequest { string id = 1; }
+message SetMasterWalletResponse {}
+
+message AddAddressRequest {
+  string wallet_id = 1;
+  string chain_id = 2;
+  string address = 3;
+  string derivation_path = 4;
+}
+message AddAddressResponse { WalletAddress address = 1; }

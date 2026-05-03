@@ -1,0 +1,21 @@
+[package]
+name = "plugin-solana"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+chain-core = { path = "../chain-core" }
+async-trait.workspace = true
+thiserror.workspace = true
+anyhow.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+reqwest.workspace = true
+solana-client = "2"
+solana-sdk = "2"
+solana-account-decoder = "2"
+spl-token = { version = "6", features = ["no-entrypoint"] }
+bincode = "1"

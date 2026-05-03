@@ -1,0 +1,47 @@
+syntax = "proto3";
+package balance;
+
+import "common.proto";
+
+service BalanceService {
+  rpc GetPortfolio(GetPortfolioRequest) returns (Portfolio);
+  rpc GetWalletBalances(GetWalletBalancesRequest) returns (WalletBalances);
+  rpc StreamPortfolioUpdates(GetPortfolioRequest) returns (stream PortfolioUpdate);
+  rpc RefreshBalances(RefreshBalancesRequest) returns (RefreshBalancesResponse);
+}
+
+message GetPortfolioRequest {
+  // Empty = all wallets
+  repeated string wallet_ids = 1;
+}
+
+message Portfolio {
+  repeated WalletBalances wallets = 1;
+  string total_usd_value = 2;
+  int64 updated_at = 3;
+}
+
+message WalletBalances {
+  string wallet_id = 1;
+  string wallet_name = 2;
+  repeated common.TokenBalance balances = 3;
+  string total_usd_value = 4;
+}
+
+message PortfolioUpdate {
+  string wallet_id = 1;
+  string chain_id = 2;
+  common.TokenBalance balance = 3;
+  string new_total_usd_value = 4;
+}
+
+message GetWalletBalancesRequest {
+  string wallet_id = 1;
+  string chain_id = 2; // empty = all chains
+}
+
+message RefreshBalancesRequest {
+  repeated string wallet_ids = 1;
+  repeated string chain_ids = 2;
+}
+message RefreshBalancesResponse { int64 refreshed_at = 1; }

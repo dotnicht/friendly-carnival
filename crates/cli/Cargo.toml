@@ -1,0 +1,25 @@
+[package]
+name = "cli"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+
+[[bin]]
+name = "cpanel"
+path = "src/main.rs"
+
+[dependencies]
+proto-gen = { path = "../proto-gen" }
+tonic.workspace = true
+prost.workspace = true
+tokio.workspace = true
+anyhow.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+clap = { version = "4", features = ["derive", "env"] }
+toml = "0.8"
+dirs = "5"
+comfy-table = "7"
+colored = "2"

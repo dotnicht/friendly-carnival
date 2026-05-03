@@ -1,0 +1,124 @@
+syntax = "proto3";
+package workflow;
+
+service WorkflowService {
+  rpc PlanAggregation(AggregationConfig) returns (WorkflowPlan);
+  rpc StartWorkflow(StartWorkflowRequest) returns (stream WorkflowEvent);
+  rpc PauseWorkflow(WorkflowIdRequest) returns (WorkflowStatusResponse);
+  rpc ResumeWorkflow(WorkflowIdRequest) returns (WorkflowStatusResponse);
+  rpc CancelWorkflow(WorkflowIdRequest) returns (WorkflowStatusResponse);
+  rpc GetWorkflowStatus(WorkflowIdRequest) returns (WorkflowStatus);
+  rpc ListWorkflowRuns(ListWorkflowRunsRequest) returns (ListWorkflowRunsResponse);
+}
+
+message AggregationConfig {
+  string master_wallet_id = 1;
+  repeated string source_wallet_ids = 2; // empty = all non-master wallets
+  repeated string source_chain_ids = 3;  // empty = all chains
+  string target_token_address = 4;       // token to consolidate into (e.g. USDC or native)
+  string target_chain_id = 5;
+  double dust_threshold_usd = 6;         // skip balances below this USD value
+  double max_slippage_bps = 7;           // basis points, e.g. 50 = 0.5%
+  bool dry_run = 8;
+  bool require_confirmation_per_step = 9;
+}
+
+message WorkflowPlan {
+  string plan_id = 1;
+  repeated WorkflowStep steps = 2;
+  string estimated_total_fee_usd = 3;
+  string estimated_output_usd = 4;
+  int32 total_step_count = 5;
+}
+
+message WorkflowStep {
+  string id = 1;
+  StepType type = 2;
+  string chain_id = 3;
+  string wallet_id = 4;
+  string description = 5;
+  repeated string depends_on = 6;
+  string estimated_fee_usd = 7;
+  StepStatus status = 8;
+  string tx_hash = 9;
+  string error = 10;
+}
+
+enum StepType {
+  STEP_TYPE_UNSPECIFIED = 0;
+  STEP_TYPE_APPROVE = 1;
+  STEP_TYPE_SWAP = 2;
+  STEP_TYPE_BRIDGE = 3;
+  STEP_TYPE_TRANSFER = 4;
+  STEP_TYPE_CEX_WITHDRAW = 5;
+  STEP_TYPE_GAS_FUND = 6;
+}
+
+enum StepStatus {
+  STEP_STATUS_UNSPECIFIED = 0;
+  STEP_STATUS_PENDING = 1;
+  STEP_STATUS_READY = 2;
+  STEP_STATUS_SIGNING = 3;
+  STEP_STATUS_BROADCASTING = 4;
+  STEP_STATUS_CONFIRMING = 5;
+  STEP_STATUS_DONE = 6;
+  STEP_STATUS_FAILED = 7;
+  STEP_STATUS_SKIPPED = 8;
+}
+
+message WorkflowEvent {
+  string run_id = 1;
+  oneof event {
+    StepUpdate step_update = 2;
+    WorkflowCompleted completed = 3;
+    WorkflowFailed failed = 4;
+    WorkflowPaused paused = 5;
+  }
+}
+
+message StepUpdate {
+  WorkflowStep step = 1;
+}
+
+message WorkflowCompleted {
+  string total_fee_usd = 1;
+  string total_output_usd = 2;
+}
+
+message WorkflowFailed {
+  string step_id = 1;
+  string error = 2;
+}
+
+message WorkflowPaused {
+  string reason = 1;
+}
+
+message StartWorkflowRequest {
+  string plan_id = 1;
+}
+
+message WorkflowIdRequest {
+  string id = 1;
+}
+
+message WorkflowStatusResponse {
+  string id = 1;
+  string status = 2;
+}
+
+message WorkflowStatus {
+  string id = 1;
+  string status = 2;
+  repeated WorkflowStep steps = 3;
+  int64 created_at = 4;
+  int64 completed_at = 5;
+}
+
+message ListWorkflowRunsRequest {
+  int32 limit = 1;
+  int32 offset = 2;
+}
+message ListWorkflowRunsResponse {
+  repeated WorkflowStatus runs = 1;
+}

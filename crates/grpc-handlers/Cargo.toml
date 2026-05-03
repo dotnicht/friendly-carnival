@@ -1,0 +1,27 @@
+[package]
+name = "grpc-handlers"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+proto-gen = { path = "../proto-gen" }
+chain-core = { path = "../chain-core" }
+db = { path = "../db" }
+pricing = { path = "../pricing" }
+workflow = { path = "../workflow" }
+signing = { path = "../signing" }
+cex = { path = "../cex" }
+tonic.workspace = true
+prost.workspace = true
+async-trait.workspace = true
+thiserror.workspace = true
+anyhow.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+uuid.workspace = true
+chrono.workspace = true
+tokio-stream.workspace = true
+futures.workspace = true

@@ -1,0 +1,74 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/server",
+    "crates/proto-gen",
+    "crates/chain-core",
+    "crates/plugin-evm",
+    "crates/plugin-bitcoin",
+    "crates/plugin-solana",
+    "crates/plugin-ton",
+    "crates/signing",
+    "crates/routing",
+    "crates/cex",
+    "crates/workflow",
+    "crates/db",
+    "crates/pricing",
+    "crates/grpc-handlers",
+    "crates/cli",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.91"
+
+[workspace.dependencies]
+# Async runtime
+tokio = { version = "1", features = ["full"] }
+
+# gRPC
+tonic = "0.12"
+prost = "0.13"
+tonic-build = "0.12"
+prost-build = "0.13"
+
+# EVM
+alloy = { version = "2.0", features = ["full"] }
+
+# HTTP client
+reqwest = { version = "0.12", features = ["json", "rustls-tls"], default-features = false }
+
+# Serialization
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# Database
+sqlx = { version = "0.8", features = ["sqlite", "runtime-tokio", "macros", "migrate"] }
+
+# Error handling
+thiserror = "2"
+anyhow = "1"
+
+# Async traits
+async-trait = "0.1"
+
+# UUID
+uuid = { version = "1", features = ["v4", "serde"] }
+
+# Time
+chrono = { version = "0.4", features = ["serde"] }
+
+# Logging
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+# HSM / PKCS#11
+cryptoki = "0.8"
+
+# Big integers for token amounts
+primitive-types = { version = "0.12", features = ["serde"] }
+
+# Futures utilities
+futures = "0.3"
+tokio-stream = "0.1"

@@ -1,0 +1,12 @@
+syntax = "proto3";
+package common;
+
+message TokenBalance {
+  string chain_id = 1;
+  string token_address = 2;
+  string token_symbol = 3;
+  uint32 token_decimals = 4;
+  string raw_amount = 5;
+  double usd_value = 6;
+  bool usd_value_available = 7;
+}

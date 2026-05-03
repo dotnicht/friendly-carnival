@@ -1,0 +1,17 @@
+[package]
+name = "signing"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+chain-core = { path = "../chain-core" }
+cryptoki.workspace = true
+async-trait.workspace = true
+thiserror.workspace = true
+anyhow.workspace = true
+serde.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+alloy.workspace = true
+hex = "0.4"
